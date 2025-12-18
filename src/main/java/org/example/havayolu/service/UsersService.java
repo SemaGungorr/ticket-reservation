@@ -1,8 +1,10 @@
 package org.example.havayolu.service;
 
-import org.apache.catalina.User;
-import org.example.havayolu.dto.user.CreateUserDto;
+import java.util.Calendar;
+
+import org.example.havayolu.dto.UserDto;
 import org.example.havayolu.entity.Users;
+import org.example.havayolu.entity.enums.Roles;
 import org.example.havayolu.exception.WrongPassword;
 import org.example.havayolu.repository.UsersRepository;
 import org.springframework.stereotype.Service;
@@ -15,7 +17,7 @@ public class UsersService {
         this.usersRepository = usersRepository;
     }
 
-    public Users createUser(CreateUserDto createUserDto){
+    public Users createUser(UserDto createUserDto){
         Users users = new Users(
                 createUserDto.getName(),
                 createUserDto.getLastname(),
@@ -33,4 +35,30 @@ public class UsersService {
         }else
             throw new WrongPassword("wrong password");
     }
+    
+    public void updateUserRole(int userId) {
+        Users user = usersRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found with ID: " + userId));
+        
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(user.getRegisterDate());
+        int registrationYear = cal.get(Calendar.YEAR);
+        int currentYear = Calendar.getInstance().get(Calendar.YEAR);
+        int yearsRegistered = currentYear - registrationYear;
+
+        Roles newRole;
+        if (yearsRegistered >= 10 && user.getBilets().size() >= (yearsRegistered * 4)) {
+            newRole = Roles.VIP;
+        } else if (yearsRegistered >= 5 && user.getBilets().size() >= (yearsRegistered * 1)) {
+            newRole = Roles.DAIMI;
+        } else {
+            newRole = Roles.NORMAL;
+        }
+
+        user.setRoles(newRole);
+        usersRepository.save(user);
+    }
+
+
 }
+

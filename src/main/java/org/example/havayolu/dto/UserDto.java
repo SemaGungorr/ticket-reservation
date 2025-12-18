@@ -1,13 +1,13 @@
-package org.example.havayolu.dto.user;
+package org.example.havayolu.dto;
 
-public class CreateUserDto {
+public class UserDto {
     private String name;
     private String lastname;
     private String tc;
     private String number;
     private String password;
 
-    public CreateUserDto(String name, String lastname, String tc, String number, String password) {
+    public UserDto(String name, String lastname, String tc, String number, String password) {
         this.name = name;
         this.lastname = lastname;
         this.tc = tc;

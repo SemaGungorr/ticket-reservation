@@ -11,14 +11,17 @@ import java.util.List;
 public class Ucus {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private Date date;
+    @Enumerated(EnumType.STRING)
     private Sehir kalkıs;
+    @Enumerated(EnumType.STRING)
     private Sehir inıs;
     private int price;
     @OneToMany(mappedBy = "ucus",cascade = CascadeType.ALL)
     List<Bilet> bilets = new ArrayList<>();
+    private String gun;
 
     public Ucus(int id, Date date, Sehir kalkıs, Sehir inıs, List<Bilet> bilets) {
         this.id = id;
@@ -34,8 +37,17 @@ public class Ucus {
         this.inıs = inıs;
         this.price = price;
     }
+    
 
-    public Ucus() {
+    public String getGun() {
+		return gun;
+	}
+
+	public void setGun(String gun) {
+		this.gun = gun;
+	}
+
+	public Ucus() {
     }
 
     public int getId() {
@@ -85,4 +97,5 @@ public class Ucus {
     public void setBilets(List<Bilet> bilets) {
         this.bilets = bilets;
     }
+
 }

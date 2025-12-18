@@ -1,8 +1,19 @@
 package org.example.havayolu.entity.enums;
 
 public enum Sehir {
-    ANKARA,
-    ISTANBUL,
-    IZMIR,
-    ANTALYA,VAN,TRABZON,CANAKKALE,GAZIANTEP;
+    ANKARA("ankara"),
+    ISTANBUL("istanbul"),
+    IZMIR("izmir"),
+    ANTALYA("antalya"),VAN("van"),TRABZON("trabzon"),CANAKKALE("canakkale"),GAZIANTEP("gaziantep");
+	
+	private String message;
+
+	private Sehir(String message) {
+		this.message = message;
+	}
+
+	public String getMessage() {
+		return message;
+	}
+	
 }

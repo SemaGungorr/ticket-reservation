@@ -7,9 +7,8 @@ import java.util.Date;
 @Entity
 public class Bilet {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private int biletNo;
 
     @ManyToOne
     @JoinColumn(name = "users")
@@ -18,40 +17,58 @@ public class Bilet {
     @ManyToOne
     @JoinColumn(name = "ucus")
     private Ucus ucus;
+    private boolean reserved;
+    private Date reservationTime;
+    private double price;
+    private double calcprice;
 
-    public Bilet(int id, int biletNo, Users user, int koltukNo, Ucus ucus) {
-        this.id = id;
-        this.biletNo = biletNo;
+
+	public Bilet( Users user, int koltukNo, Ucus ucus,boolean reserved,double calcprice) {
         this.user = user;
         this.koltukNo = koltukNo;
         this.ucus = ucus;
+        this.reserved = reserved;
+        this.reservationTime = new Date(System.currentTimeMillis());
+        this.price = ucus.getPrice();
+        this.calcprice=calcprice;
     }
-
-    public Bilet(int biletNo, Users user, int koltukNo, Ucus ucus) {
-        this.biletNo = biletNo;
+	public Bilet(Users user, int koltukNo, Ucus ucus,double calcprice) {
         this.user = user;
         this.koltukNo = koltukNo;
         this.ucus = ucus;
+        this.reserved = true;
+        this.reservationTime = new Date(System.currentTimeMillis());
+        this.price = ucus.getPrice();
+        this.calcprice=calcprice;
     }
 
-    public Bilet() {
+	public Bilet() {}
 
+
+	public Bilet(Users user, int koltukNo, Ucus ucus) {
+        this.user = user;
+        this.koltukNo = koltukNo;
+        this.ucus = ucus;
+        this.price = ucus.getPrice();
+       
     }
 
-    public int getId() {
+	public double getCalcprice() {
+		return calcprice;
+	}
+
+
+
+	public void setCalcprice(double calcprice) {
+		this.calcprice = calcprice;
+	}
+	
+	public int getId() {
         return id;
     }
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    public int getBiletNo() {
-        return biletNo;
-    }
-
-    public void setBiletNo(int biletNo) {
-        this.biletNo = biletNo;
     }
 
     public Users getUser() {
@@ -77,4 +94,28 @@ public class Bilet {
     public void setUcus(Ucus ucus) {
         this.ucus = ucus;
     }
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+    
+    public boolean getReserved() {
+		return reserved;
+	}
+
+	public void setReserved(boolean reserved) {
+		this.reserved = reserved;
+	}
+	public Date getReservationTime() {
+		return reservationTime;
+	}
+
+
+
+	public void setReservationTime(Date reservationTime) {
+		this.reservationTime = reservationTime;
+	}
 }
